@@ -45,7 +45,7 @@ const page = ({ title, desc, rel, bodyClass = '', content, canonical }) => `<!do
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <div class="wrap">
-<header class="topbar"><a class="brand" href="${rel}">${MARK} Kimeria</a><nav><a href="${rel}#kontakt">Kontakt</a></nav></header>
+<header class="topbar"><a class="brand" href="${rel}">${MARK} Kimeria</a><nav><a href="${rel}kalkulator-remontu/">Kalkulator remontu</a><a href="${rel}dla-firm/">Dla firm</a><a href="${rel}#kontakt">Kontakt</a></nav></header>
 ${content}
 <footer class="site"><span class="mark">${MARK} Kimeria · ${PUBLISHER}</span>${mail}</footer>
 </div>
@@ -103,7 +103,7 @@ const apps = [
 <section><h2>Zmiany tej polityki</h2><p>Jeśli zakres funkcji aplikacji się zmieni, zaktualizujemy tę stronę i datę na górze dokumentu.</p></section>`,
   },
   {
-    slug: 'agrobilans', play: '', cls: 'app-agro', name: 'AgroBilans', updated: '19 października 2026',
+    slug: 'agrobilans', play: 'https://play.google.com/store/apps/details?id=com.agrobilans.app', cls: 'app-agro', name: 'AgroBilans', updated: '19 października 2026',
     zakup: 'subskrypcji Premium',
     odbiorcy: '; dla opcjonalnej Giełdy ogłoszeń także Supabase (serwery w Unii Europejskiej)',
     blurb: 'Rachunkowość gospodarstwa warzywnego: pola, uprawy, zbiory, sprzedaż, koszty i kontrahenci.',
@@ -134,7 +134,7 @@ const apps = [
 <section><h2>Zmiany tej polityki</h2><p>Jeśli zmienimy sposób przetwarzania danych, np. wprowadzając synchronizację w chmurze, nowego dostawcę reklam lub analitykę, zaktualizujemy ten dokument i datę na górze przed wprowadzeniem zmiany do aplikacji.</p></section>`,
   },
   {
-    slug: 'wykonbilans', play: '', cls: 'app-wykon', name: 'WykonBilans', updated: '19 października 2026',
+    slug: 'wykonbilans', play: 'https://play.google.com/store/apps/details?id=com.wykonbilans.app', cls: 'app-wykon', name: 'WykonBilans', updated: '19 października 2026',
     zakup: 'subskrypcji Premium',
     blurb: 'Dla ekip wykończeniowych: wyceny, cennik materiałów, rzuty pomieszczeń i rozliczenia zleceń.',
     summary: [
@@ -179,6 +179,10 @@ ${apps.map(a => `  <article class="card app ${a.cls}">
     <div class="links">${a.landing ? `<a class="pill" href="${a.slug}/">O grze</a>` : ''}<a class="pill" href="${a.slug}/prywatnosc/">Polityka prywatności</a>${a.play ? `<a class="pill" href="${a.play}" rel="noopener">Google Play</a>` : '<span class="pill muted">Google Play: wkrótce</span>'}</div>
   </article>`).join('\n')}
 </div>
+<section class="section more">
+  <a class="card more-card" href="kalkulator-remontu/"><h2>Kalkulator remontu</h2><p>Policz metry podłogi i ścian, płytki z zapasem oraz koszt materiału i robocizny.</p></a>
+  <a class="card more-card" href="dla-firm/"><h2>Aplikacja dla Twojej firmy</h2><p>Robię aplikacje na Androida i proste systemy dla małych firm. Bezpłatna wycena.</p></a>
+</section>
 <section class="section" id="kontakt">
   <h2>Kontakt</h2>
   <div class="card contact"><dl>
@@ -237,6 +241,139 @@ ${items.map(i => `<li>${i}</li>`).join('\n')}
   }));
 }
 
+// Kalkulator kosztorysu remontu (kimeria.pl/kalkulator-remontu/) — darmowy ruch z wyszukiwarki, prowadzi do WykonBilansu.
+const WB = apps.find(a => a.slug === 'wykonbilans');
+const PRACE = [
+  // id, nazwa, powierzchnia, robocizna zł/m², materiał zł/m², czy liczyć zapas
+  ['pp', 'Płytki na podłodze', 'podloga', 150, 115, true],
+  ['ps', 'Płytki na ścianach', 'sciany_plytki', 160, 115, true],
+  ['hi', 'Hydroizolacja (podłoga + strefa prysznica)', 'hydro', 50, 25, false],
+  ['gl', 'Gładź na ścianach i suficie', 'malowanie', 40, 8, false],
+  ['ma', 'Malowanie ścian i sufitu (2 warstwy)', 'malowanie', 25, 7, false],
+];
+write('kalkulator-remontu/index.html', page({
+  title: 'Kalkulator kosztorysu remontu: metry, materiał i koszt robocizny',
+  desc: 'Darmowy kalkulator remontu łazienki i pokoju: policz metry podłogi i ścian, ilość płytek z zapasem oraz koszt materiału i robocizny.',
+  rel: '../',
+  bodyClass: 'app-wykon',
+  canonical: 'kalkulator-remontu/',
+  content: `
+<div class="doc-head">
+  <span class="app-badge"><span class="icon">${ICONS.wykonbilans}</span>Kalkulator remontu</span>
+  <h1>Ile kosztuje remont pomieszczenia?</h1>
+  <p class="lead">Wpisz wymiary, zaznacz prace i swoje stawki. Kalkulator policzy metry podłogi i ścian, płytki z zapasem oraz koszt materiału i robocizny.</p>
+</div>
+<main class="calc">
+<form id="kalk" class="card calc-form" autocomplete="off">
+  <fieldset><legend>Wymiary pomieszczenia</legend>
+    <div class="grid3">
+      <label for="dl">Długość (m)<input id="dl" type="number" step="0.01" min="0" value="2.5" inputmode="decimal"></label>
+      <label for="sz">Szerokość (m)<input id="sz" type="number" step="0.01" min="0" value="1.8" inputmode="decimal"></label>
+      <label for="wy">Wysokość (m)<input id="wy" type="number" step="0.01" min="0" value="2.6" inputmode="decimal"></label>
+      <label for="ot">Okna i drzwi (m²)<input id="ot" type="number" step="0.01" min="0" value="1.6" inputmode="decimal"></label>
+      <label for="wp">Płytki na ścianach do (m)<input id="wp" type="number" step="0.01" min="0" value="2.1" inputmode="decimal"></label>
+      <label for="za">Zapas płytek (%)<input id="za" type="number" step="1" min="0" max="50" value="10" inputmode="numeric"></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>Prace i stawki</legend>
+    <p class="hint">Stawki są przykładowe. Wpisz własne ceny robocizny i materiału za m².</p>
+    <div class="prace">
+${PRACE.map(([id, n, , rob, mat]) => `      <div class="praca">
+        <label class="chk" for="on_${id}"><input id="on_${id}" type="checkbox" checked> ${n}</label>
+        <label for="rob_${id}">Robocizna zł/m²<input id="rob_${id}" type="number" step="1" min="0" value="${rob}" inputmode="decimal"></label>
+        <label for="mat_${id}">Materiał zł/m²<input id="mat_${id}" type="number" step="1" min="0" value="${mat}" inputmode="decimal"></label>
+      </div>`).join('\n')}
+    </div>
+  </fieldset>
+</form>
+<section class="card calc-out" aria-live="polite">
+  <div class="metry"><div><span class="k">Podłoga</span><b id="m_podloga">0</b> m²</div><div><span class="k">Obwód</span><b id="m_obwod">0</b> m</div><div><span class="k">Ściany</span><b id="m_sciany">0</b> m²</div><div><span class="k">Płytki na ścianach</span><b id="m_sp">0</b> m²</div></div>
+  <div class="tbl"><table><thead><tr><th>Praca</th><th>m²</th><th>Materiał</th><th>Robocizna</th></tr></thead><tbody id="wiersze"></tbody>
+  <tfoot><tr><th>Razem</th><td></td><td id="s_mat">0 zł</td><td id="s_rob">0 zł</td></tr></tfoot></table></div>
+  <p class="suma">Szacunkowy koszt: <b id="s_all">0 zł</b></p>
+  <p class="hint">Wynik orientacyjny. Przed wyceną sprawdź wymiary na miejscu. Płytki liczone z zapasem na docinki.</p>
+</section>
+<section class="card cta">
+  <h2>Wycena dla klienta w kilka minut</h2>
+  <p>W aplikacji WykonBilans narysujesz rzut pomieszczenia palcem, a pozycje policzą się z Twojego cennika. Gotową wycenę wyślesz klientowi jako PDF z danymi firmy. Do tego koszty zlecenia, zaliczki i to, ile klient jeszcze jest winien.</p>
+  <div class="links"><a class="pill" href="${WB.play}" rel="noopener">Pobierz WykonBilans z Google Play</a></div>
+</section>
+<section><h2>Jak liczyć metry do remontu</h2><ul>
+<li><strong>Podłoga</strong> to długość × szerokość pomieszczenia.</li>
+<li><strong>Ściany</strong> to obwód × wysokość, minus okna i drzwi. Obwód to 2 × (długość + szerokość).</li>
+<li><strong>Płytki na ścianach</strong> liczysz do wysokości, do której kładziesz płytki, zwykle 2,0–2,2 m w łazience.</li>
+<li><strong>Zapas płytek</strong> to zwykle 10%, a przy układaniu po skosie albo dużych formatach 15%.</li>
+<li><strong>Sufit</strong> ma tę samą powierzchnię co podłoga i liczy się do gładzi i malowania.</li>
+</ul></section>
+</main>
+<script>
+(()=>{
+const P=${JSON.stringify(PRACE.map(([id, n, pow, , , zapas]) => ({ id, n, pow, zapas })))};
+const $=id=>document.getElementById(id);
+const v=id=>{const x=parseFloat(String($(id).value).replace(',','.'));return isFinite(x)&&x>0?x:0;};
+const f=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const z=n=>Math.round(n).toLocaleString('pl-PL')+' zł';
+function licz(){
+  const dl=v('dl'),sz=v('sz'),wy=v('wy'),ot=v('ot'),za=v('za')/100;
+  const wp=wy?Math.min(v('wp'),wy):v('wp');
+  const podloga=dl*sz, obwod=2*(dl+sz), sciany=Math.max(0,obwod*wy-ot), sp=Math.max(0,obwod*wp-ot);
+  const pow={podloga, sciany_plytki:sp, hydro:podloga+Math.min(sp,4), malowanie:Math.max(0,sciany-sp)+podloga};
+  $('m_podloga').textContent=f(podloga);$('m_obwod').textContent=f(obwod);$('m_sciany').textContent=f(sciany);$('m_sp').textContent=f(sp);
+  let sm=0,sr=0;const rows=[];
+  for(const p of P){ if(!$('on_'+p.id).checked) continue;
+    const m=pow[p.pow]||0, mat=m*(p.zapas?1+za:1)*v('mat_'+p.id), rob=m*v('rob_'+p.id); sm+=mat; sr+=rob;
+    rows.push('<tr><td>'+p.n+'</td><td>'+f(m)+'</td><td>'+z(mat)+'</td><td>'+z(rob)+'</td></tr>'); }
+  $('wiersze').innerHTML=rows.join('')||'<tr><td colspan="4">Zaznacz co najmniej jedną pracę.</td></tr>';
+  $('s_mat').textContent=z(sm);$('s_rob').textContent=z(sr);$('s_all').textContent=z(sm+sr);
+}
+$('kalk').addEventListener('input',licz);$('kalk').addEventListener('submit',e=>e.preventDefault());licz();
+})();
+</script>`,
+}));
+
+// Oferta usług (kimeria.pl/dla-firm/) — aplikacje na zamówienie.
+write('dla-firm/index.html', page({
+  title: 'Aplikacja dla Twojej firmy: Android, rezerwacje, panele, płatności',
+  desc: 'Robię aplikacje mobilne i proste systemy dla małych firm: rezerwacje, wyceny, zamówienia, panele administracyjne, płatności online. Bezpłatna wycena.',
+  rel: '../',
+  canonical: 'dla-firm/',
+  content: `
+<section class="hero">
+  <h1>Aplikacja dla Twojej firmy</h1>
+  <p>Robię aplikacje na Androida i proste systemy webowe dla małych firm. Od pomysłu do wersji w Sklepie Play, z jedną osobą do kontaktu przez cały projekt.</p>
+</section>
+<main>
+<section><h2>Co mogę dla Ciebie zrobić</h2><ul>
+<li><strong>Aplikacja mobilna na Androida</strong> dla klientów albo pracowników: zamówienia, karta lojalnościowa, katalog, zgłoszenia z terenu, praca bez internetu.</li>
+<li><strong>Rezerwacje i zapisy</strong>: kalendarz wizyt, przypomnienia, płatność z góry.</li>
+<li><strong>Wyceny, zlecenia i rozliczenia</strong> dla firm usługowych, z PDF-em dla klienta.</li>
+<li><strong>Panel administracyjny</strong> do zarządzania danymi zamiast arkusza Excela.</li>
+<li><strong>Płatności online</strong> (np. Przelewy24) i subskrypcje w Google Play.</li>
+<li><strong>Przeniesienie starej aplikacji</strong> z Xamarin.Forms na .NET MAUI.</li>
+</ul></section>
+<section><h2>Zrobione i działające</h2>
+<div class="apps">
+${apps.map(a => `  <article class="card app ${a.cls}">
+    <span class="icon">${ICONS[a.slug]}</span>
+    <h3>${a.name}</h3>
+    <p>${a.blurb}</p>
+    <div class="links"><a class="pill" href="${a.play}" rel="noopener">Zobacz w Google Play</a></div>
+  </article>`).join('\n')}
+</div>
+<p>Wszystkie trzy zaprojektowałem, napisałem i wydałem sam: od wyglądu po reklamy, subskrypcje i polityki prywatności zgodne z RODO.</p></section>
+<section><h2>Jak pracujemy</h2><ul>
+<li><strong>Rozmowa</strong> (30 minut, bezpłatnie): opowiadasz, co ma działać i dla kogo.</li>
+<li><strong>Wycena</strong> w ciągu 2 dni roboczych: zakres, termin i stała cena za etap.</li>
+<li><strong>Pierwsza wersja do testów</strong> zwykle po 2–4 tygodniach. Sprawdzasz ją na swoim telefonie.</li>
+<li><strong>Wydanie i opieka</strong>: publikacja w Sklepie Play, poprawki i rozwój w abonamencie albo na godziny.</li>
+</ul>
+<p>Faktura od ${PUBLISHER}.</p></section>
+<section class="card contact"><h2>Napisz, co chcesz zbudować</h2>
+<p>Wystarczą 2–3 zdania o tym, czym zajmuje się firma i co ma robić aplikacja. Odpowiem w ciągu jednego dnia roboczego.</p>
+<p class="mailbig"><a href="mailto:${MAIL}?subject=Aplikacja%20dla%20firmy">${MAIL}</a></p></section>
+</main>`,
+}));
+
 write('favicon.svg', MARK.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replaceAll('currentColor', '#211D18'));
 write('.nojekyll', '');
 write('app-ads.txt', `google.com, ${ADMOB_PUB}, DIRECT, f08c47fec0942fa0
@@ -253,7 +390,7 @@ write('404.html', page({
 </section>`,
 }));
 
-const urls = ['', ...apps.filter(a => a.landing).map(a => `${a.slug}/`), ...apps.map(a => `${a.slug}/prywatnosc/`)];
+const urls = ['', 'kalkulator-remontu/', 'dla-firm/', ...apps.filter(a => a.landing).map(a => `${a.slug}/`), ...apps.map(a => `${a.slug}/prywatnosc/`)];
 if (DOMAIN) {
   write('CNAME', DOMAIN + '\n');
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

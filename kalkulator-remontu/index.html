@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator kosztorysu remontu: metry, materiał i koszt robocizny</title>
+<meta name="description" content="Darmowy kalkulator remontu łazienki i pokoju: policz metry podłogi i ścian, ilość płytek z zapasem oraz koszt materiału i robocizny.">
+<link rel="canonical" href="https://kimeria.pl/kalkulator-remontu/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Baloo+2:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body class="app-wykon">
+<div class="wrap">
+<header class="topbar"><a class="brand" href="../"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="32,8 56,32 32,56 8,32" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><polygon points="32,8 11.2,44 52.8,44" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="2.5"/></svg> Kimeria</a><nav><a href="../kalkulator-remontu/">Kalkulator remontu</a><a href="../dla-firm/">Dla firm</a><a href="../#kontakt">Kontakt</a></nav></header>
+
+<div class="doc-head">
+  <span class="app-badge"><span class="icon"><svg viewBox="0 0 456 456" aria-hidden="true"><path d="M140 110V316H346" fill="none" stroke="#fff" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><path d="M190 160V266H296" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></svg></span>Kalkulator remontu</span>
+  <h1>Ile kosztuje remont pomieszczenia?</h1>
+  <p class="lead">Wpisz wymiary, zaznacz prace i swoje stawki. Kalkulator policzy metry podłogi i ścian, płytki z zapasem oraz koszt materiału i robocizny.</p>
+</div>
+<main class="calc">
+<form id="kalk" class="card calc-form" autocomplete="off">
+  <fieldset><legend>Wymiary pomieszczenia</legend>
+    <div class="grid3">
+      <label for="dl">Długość (m)<input id="dl" type="number" step="0.01" min="0" value="2.5" inputmode="decimal"></label>
+      <label for="sz">Szerokość (m)<input id="sz" type="number" step="0.01" min="0" value="1.8" inputmode="decimal"></label>
+      <label for="wy">Wysokość (m)<input id="wy" type="number" step="0.01" min="0" value="2.6" inputmode="decimal"></label>
+      <label for="ot">Okna i drzwi (m²)<input id="ot" type="number" step="0.01" min="0" value="1.6" inputmode="decimal"></label>
+      <label for="wp">Płytki na ścianach do (m)<input id="wp" type="number" step="0.01" min="0" value="2.1" inputmode="decimal"></label>
+      <label for="za">Zapas płytek (%)<input id="za" type="number" step="1" min="0" max="50" value="10" inputmode="numeric"></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>Prace i stawki</legend>
+    <p class="hint">Stawki są przykładowe. Wpisz własne ceny robocizny i materiału za m².</p>
+    <div class="prace">
+      <div class="praca">
+        <label class="chk" for="on_pp"><input id="on_pp" type="checkbox" checked> Płytki na podłodze</label>
+        <label for="rob_pp">Robocizna zł/m²<input id="rob_pp" type="number" step="1" min="0" value="150" inputmode="decimal"></label>
+        <label for="mat_pp">Materiał zł/m²<input id="mat_pp" type="number" step="1" min="0" value="115" inputmode="decimal"></label>
+      </div>
+      <div class="praca">
+        <label class="chk" for="on_ps"><input id="on_ps" type="checkbox" checked> Płytki na ścianach</label>
+        <label for="rob_ps">Robocizna zł/m²<input id="rob_ps" type="number" step="1" min="0" value="160" inputmode="decimal"></label>
+        <label for="mat_ps">Materiał zł/m²<input id="mat_ps" type="number" step="1" min="0" value="115" inputmode="decimal"></label>
+      </div>
+      <div class="praca">
+        <label class="chk" for="on_hi"><input id="on_hi" type="checkbox" checked> Hydroizolacja (podłoga + strefa prysznica)</label>
+        <label for="rob_hi">Robocizna zł/m²<input id="rob_hi" type="number" step="1" min="0" value="50" inputmode="decimal"></label>
+        <label for="mat_hi">Materiał zł/m²<input id="mat_hi" type="number" step="1" min="0" value="25" inputmode="decimal"></label>
+      </div>
+      <div class="praca">
+        <label class="chk" for="on_gl"><input id="on_gl" type="checkbox" checked> Gładź na ścianach i suficie</label>
+        <label for="rob_gl">Robocizna zł/m²<input id="rob_gl" type="number" step="1" min="0" value="40" inputmode="decimal"></label>
+        <label for="mat_gl">Materiał zł/m²<input id="mat_gl" type="number" step="1" min="0" value="8" inputmode="decimal"></label>
+      </div>
+      <div class="praca">
+        <label class="chk" for="on_ma"><input id="on_ma" type="checkbox" checked> Malowanie ścian i sufitu (2 warstwy)</label>
+        <label for="rob_ma">Robocizna zł/m²<input id="rob_ma" type="number" step="1" min="0" value="25" inputmode="decimal"></label>
+        <label for="mat_ma">Materiał zł/m²<input id="mat_ma" type="number" step="1" min="0" value="7" inputmode="decimal"></label>
+      </div>
+    </div>
+  </fieldset>
+</form>
+<section class="card calc-out" aria-live="polite">
+  <div class="metry"><div><span class="k">Podłoga</span><b id="m_podloga">0</b> m²</div><div><span class="k">Obwód</span><b id="m_obwod">0</b> m</div><div><span class="k">Ściany</span><b id="m_sciany">0</b> m²</div><div><span class="k">Płytki na ścianach</span><b id="m_sp">0</b> m²</div></div>
+  <div class="tbl"><table><thead><tr><th>Praca</th><th>m²</th><th>Materiał</th><th>Robocizna</th></tr></thead><tbody id="wiersze"></tbody>
+  <tfoot><tr><th>Razem</th><td></td><td id="s_mat">0 zł</td><td id="s_rob">0 zł</td></tr></tfoot></table></div>
+  <p class="suma">Szacunkowy koszt: <b id="s_all">0 zł</b></p>
+  <p class="hint">Wynik orientacyjny. Przed wyceną sprawdź wymiary na miejscu. Płytki liczone z zapasem na docinki.</p>
+</section>
+<section class="card cta">
+  <h2>Wycena dla klienta w kilka minut</h2>
+  <p>W aplikacji WykonBilans narysujesz rzut pomieszczenia palcem, a pozycje policzą się z Twojego cennika. Gotową wycenę wyślesz klientowi jako PDF z danymi firmy. Do tego koszty zlecenia, zaliczki i to, ile klient jeszcze jest winien.</p>
+  <div class="links"><a class="pill" href="https://play.google.com/store/apps/details?id=com.wykonbilans.app" rel="noopener">Pobierz WykonBilans z Google Play</a></div>
+</section>
+<section><h2>Jak liczyć metry do remontu</h2><ul>
+<li><strong>Podłoga</strong> to długość × szerokość pomieszczenia.</li>
+<li><strong>Ściany</strong> to obwód × wysokość, minus okna i drzwi. Obwód to 2 × (długość + szerokość).</li>
+<li><strong>Płytki na ścianach</strong> liczysz do wysokości, do której kładziesz płytki, zwykle 2,0–2,2 m w łazience.</li>
+<li><strong>Zapas płytek</strong> to zwykle 10%, a przy układaniu po skosie albo dużych formatach 15%.</li>
+<li><strong>Sufit</strong> ma tę samą powierzchnię co podłoga i liczy się do gładzi i malowania.</li>
+</ul></section>
+</main>
+<script>
+(()=>{
+const P=[{"id":"pp","n":"Płytki na podłodze","pow":"podloga","zapas":true},{"id":"ps","n":"Płytki na ścianach","pow":"sciany_plytki","zapas":true},{"id":"hi","n":"Hydroizolacja (podłoga + strefa prysznica)","pow":"hydro","zapas":false},{"id":"gl","n":"Gładź na ścianach i suficie","pow":"malowanie","zapas":false},{"id":"ma","n":"Malowanie ścian i sufitu (2 warstwy)","pow":"malowanie","zapas":false}];
+const $=id=>document.getElementById(id);
+const v=id=>{const x=parseFloat(String($(id).value).replace(',','.'));return isFinite(x)&&x>0?x:0;};
+const f=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const z=n=>Math.round(n).toLocaleString('pl-PL')+' zł';
+function licz(){
+  const dl=v('dl'),sz=v('sz'),wy=v('wy'),ot=v('ot'),za=v('za')/100;
+  const wp=wy?Math.min(v('wp'),wy):v('wp');
+  const podloga=dl*sz, obwod=2*(dl+sz), sciany=Math.max(0,obwod*wy-ot), sp=Math.max(0,obwod*wp-ot);
+  const pow={podloga, sciany_plytki:sp, hydro:podloga+Math.min(sp,4), malowanie:Math.max(0,sciany-sp)+podloga};
+  $('m_podloga').textContent=f(podloga);$('m_obwod').textContent=f(obwod);$('m_sciany').textContent=f(sciany);$('m_sp').textContent=f(sp);
+  let sm=0,sr=0;const rows=[];
+  for(const p of P){ if(!$('on_'+p.id).checked) continue;
+    const m=pow[p.pow]||0, mat=m*(p.zapas?1+za:1)*v('mat_'+p.id), rob=m*v('rob_'+p.id); sm+=mat; sr+=rob;
+    rows.push('<tr><td>'+p.n+'</td><td>'+f(m)+'</td><td>'+z(mat)+'</td><td>'+z(rob)+'</td></tr>'); }
+  $('wiersze').innerHTML=rows.join('')||'<tr><td colspan="4">Zaznacz co najmniej jedną pracę.</td></tr>';
+  $('s_mat').textContent=z(sm);$('s_rob').textContent=z(sr);$('s_all').textContent=z(sm+sr);
+}
+$('kalk').addEventListener('input',licz);$('kalk').addEventListener('submit',e=>e.preventDefault());licz();
+})();
+</script>
+<footer class="site"><span class="mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="32,8 56,32 32,56 8,32" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><polygon points="32,8 11.2,44 52.8,44" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="2.5"/></svg> Kimeria · Kmieciak Sebastian - SK Software</span><a href="mailto:seb.kmieciak@gmail.com">seb.kmieciak@gmail.com</a></footer>
+</div>
+</body>
+</html>

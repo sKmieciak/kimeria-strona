@@ -84,3 +84,46 @@ footer.site svg{width:22px;height:22px}
 .lead{font-size:19px;color:var(--muted);max-width:56ch;margin:10px 0 0}
 .shot{display:block;width:100%;height:auto;margin-block:24px 12px}
 main .links{display:flex;flex-wrap:wrap;gap:8px;margin-block:20px 56px}
+
+/* nav */
+.topbar nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end}
+
+/* home: more */
+.more{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.more-card{display:block;padding:20px 22px;color:var(--ink);text-decoration:none}
+.more-card h2{font-size:22px;margin:0 0 6px}
+.more-card p{margin:0;color:var(--muted)}
+.more-card:hover{border-color:var(--ink)}
+.apps h3{font-size:22px;margin:4px 0 0}
+
+/* calculator */
+.calc{display:flex;flex-direction:column;gap:22px;margin-top:24px}
+.calc-form,.calc-out,.cta{padding:20px 22px}
+.calc fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+.calc legend{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;font-size:20px;margin-bottom:10px;padding:0}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted);min-width:0}
+.calc input[type=number]{font:inherit;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);border:1.5px solid var(--stroke);border-radius:8px;padding:8px 10px;width:100%}
+.calc input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.prace{display:flex;flex-direction:column;gap:10px}
+.praca{display:grid;gap:10px;grid-template-columns:minmax(200px,2fr) 1fr 1fr;align-items:end;padding-top:10px;border-top:1.5px solid var(--stroke)}
+.calc label.chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+@media (max-width:560px){.praca{grid-template-columns:1fr 1fr}.praca .chk{grid-column:1/-1}}
+.hint{font-size:13px;color:var(--muted);margin:0 0 6px}
+.metry{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
+.metry .k{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.metry b{font-family:"Baloo 2",system-ui,sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+.calc table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+.calc th,.calc td{text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--stroke)}
+.calc td:not(:first-child),.calc th:not(:first-child){text-align:right;white-space:nowrap}
+.calc thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.suma{font-size:20px;margin:14px 0 4px}
+.suma b{font-family:"Baloo 2",system-ui,sans-serif;font-size:30px;color:var(--accent)}
+.cta{border-left:5px solid var(--accent)}
+.cta h2{margin:0 0 8px;font-size:24px}
+.cta p{margin:0}
+.cta .links{margin:14px 0 0}
+.mailbig{font-size:20px;font-weight:700;overflow-wrap:anywhere}
+main .contact h2{border:0;padding:0}
